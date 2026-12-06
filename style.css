@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Jacquarda+Bastarda+9&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --card: #0f120f;
+  --border: #1a221a;
+  --accent: #737434;
+  --text: #c8d4c8;
+  --muted: #898b6f;
+  --link: #b2bf85;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.65 Arial, sans-serif;
+}
+a { color: var(--link); text-underline-offset: 0.2em; }
+a:hover { color: #e0e9dc; }
+a:focus-visible { outline: 2px solid #e0e9dc; outline-offset: 4px; }
+.skip { position: absolute; left: -9999px; top: 0; }
+.skip:focus-visible { left: 1rem; top: 1rem; z-index: 3; background: var(--card); padding: 0.5rem; }
+.guide {
+  position: relative;
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: clamp(1.2rem, 5vw, 2.8rem);
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 0 85px -40px rgba(115, 116, 52, 0.4);
+}
+.guide::before, .guide::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--card) 0 3px, transparent 3px 5px);
+}
+.guide::before { top: -2px; }
+.guide::after { bottom: -2px; }
+.eyebrow, .section-no, .release, .contents, .fine, figcaption, .footer {
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+}
+.eyebrow, .section-no {
+  margin: 0 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.07em;
+}
+h1, h2 {
+  margin: 0 0 0.65rem;
+  font-family: 'Jacquarda Bastarda 9', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.15;
+}
+h1 { font-size: clamp(3rem, 8vw, 4.8rem); color: #dbe6d4; }
+h2 { font-size: clamp(2.2rem, 6vw, 3rem); color: #dbe6d4; }
+p { margin: 0.4rem 0 0.95rem; }
+.intro { padding-bottom: 0.7rem; }
+.intro > p:not(.eyebrow):not(.fine) { max-width: 58ch; }
+.release { margin: 1.25rem 0; font-size: 0.88rem; color: var(--muted); }
+.release strong { color: var(--text); }
+.install-link {
+  display: inline-flex;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 100%;
+  padding: 0.7rem 1rem;
+  background: linear-gradient(135deg, #7f8c3b, #51581d);
+  border: 1px solid #a8b568;
+  color: #fff;
+  font: 600 0.95rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+  text-decoration: none;
+}
+.install-link:hover { background: #737434; color: #fff; }
+.fine { color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
+.contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 1.15rem 0 0;
+  padding: 1rem 0 0.4rem;
+  border-top: 1px dashed #3a4731;
+  font-size: 0.78rem;
+}
+.contents a { white-space: nowrap; }
+section { padding: 2.2rem 0 0.35rem; border-top: 1px solid var(--border); }
+section:first-of-type { border-top: 0; }
+section > p, section > ul, section > ol, section > dl { max-width: 64ch; }
+.steps { margin: 0.8rem 0 1.3rem; padding-left: 1.45rem; }
+.steps li { padding-left: 0.4rem; margin: 0 0 0.95rem; }
+.steps li::marker { color: var(--link); font-weight: bold; }
+.note {
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: #171c14;
+}
+figure { margin: 1.25rem 0 1.6rem; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid #3a4731; }
+.changes { list-style: none; padding-left: 0.25rem; }
+.changes li { margin: 0 0 1rem; padding-left: 1.4rem; text-indent: -1.4rem; }
+.faq { margin: 0.8rem 0 0; }
+.faq dt { color: #dbe6d4; font-weight: bold; }
+.faq dd { margin: 0.15rem 0 1rem; }
+code { color: #e0e9dc; font-size: 0.92em; overflow-wrap: anywhere; }
+.footer { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px dashed #3a4731; color: var(--muted); font-size: 0.78rem; }
+@media (max-width: 600px) {
+  body { padding: 0.6rem; }
+  .guide { padding: 1.25rem 1rem; }
+  .contents { gap: 0.5rem 0.9rem; }
+  .faq dd { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

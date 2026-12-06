@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="draft organizer v2 — folders, colors, backup &amp; bulk moves for tumblr drafts. install guide &amp; what's new in version two.">
+  <title>Draft Organizer v2 | Grimm's guide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#content">skip to guide</a>
+  <main id="content" class="guide">
+    <header class="intro">
+      <p class="eyebrow">gwyn &amp; grimm / tumblr tools / version two</p>
+      <h1>Draft Organizer</h1>
+      <p>folders for your tumblr drafts page. make them, color them, back them up, &amp; move whole handfuls of drafts at once. everything saves in your own browser — nothing leaves your device.</p>
+      <p class="release">version two is out ! new here? the button below installs it. already on v1? that same button is your update — nothing to re-do.</p>
+      <a id="install-link" class="install-link" href="https://gist.githubusercontent.com/bygrimm/cf825b300e7c0cad504b0a5b8525d50d/raw/draft-organizer.user.js">install v2 <span aria-hidden="true">↗</span></a>
+      <p class="fine">it opens the raw code page — that's normal ! your userscript manager should pop up &amp; offer to install it.</p>
+    </header>
+
+    <nav class="contents" aria-label="on this page">
+      <a href="#install">install</a><a href="#use">what's new</a><a href="#fixes">fixes</a><a href="#already-installed">coming from v1</a><a href="#help">help</a>
+    </nav>
+
+    <section id="install" aria-labelledby="install-title">
+      <p class="section-no">01 / start here</p>
+      <h2 id="install-title">install it</h2>
+      <ol class="steps">
+        <li>grab a userscript manager first — <a href="https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo?hl=en">tampermonkey on chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/tampermonkey/">firefox</a>, the free userscripts app on iphone/ipad ( open it once &amp; switch on its safari extension ), or firefox + violentmonkey on android.</li>
+        <li>hit the install button up top in that same browser &amp; confirm when your manager asks. iphone folks — allow the userscripts extension on tumblr when it prompts you.</li>
+        <li>go to tumblr.com/drafts &amp; refresh. the folder panel shows up above your drafts. browser only — the tumblr app can't run userscripts.</li>
+      </ol>
+      <p class="note">one setup step you can't skip: <strong>endless scrolling has to be on</strong> ( settings → dashboard ). the organizer walks your drafts page by page to count them, &amp; with endless scrolling off there's only one page for it to walk.</p>
+      <p class="note">no panel? make sure the script's actually enabled in your manager &amp; refresh the drafts page.</p>
+    </section>
+
+    <section id="use" aria-labelledby="use-title">
+      <p class="section-no">02 / new in v2</p>
+      <h2 id="use-title">what's new in v2</h2>
+      <ul class="changes">
+        <li>♡ folders, roomier — hit + folder, file drafts with ➜, &amp; use the ⇅ popup to reorder, rename, &amp; recolor. long folder rows scroll inside the panel instead of running off it.</li>
+        <li>♡ 54 unnamed color bricks — pick a color per folder from a 54-brick palette. v1's 10 named colors are gone, no preset names to scroll past.</li>
+        <li>♡ bulk moves — tick the drafts you can see &amp; move them all at once with the bulk bar; they uncheck themselves after.</li>
+        <li>♡ backup &amp; restore — export your folders to a json file &amp; import them back later. import shows a preview before changing anything, &amp; v1 never had either.</li>
+        <li>♡ scan on your terms — hit scan &amp; it walks your drafts page by page for the full count, then puts you back at the top. a stopped scan won't pretend it finished.</li>
+        <li>♡ it remembers where you were — your active folder filter sticks around for the session while you flip through pages.</li>
+        <li>♡ one honest limit — folder views still only filter the drafts loaded on the page. they don't yet gather every off-screen draft into one list.</li>
+      </ul>
+      <figure>
+        <img src="assets/images/image05ef8a.png" width="678" height="402" loading="lazy" alt="example screenshot — the drafts page before any folders, with the all chip, the + folder button, &amp; the drafts found count.">
+      </figure>
+      <figure>
+        <img src="assets/images/image02ef8a.png" width="678" height="454" loading="lazy" alt="example screenshot — colored folder chips with counts, one folder selected, &amp; a draft filed under it.">
+      </figure>
+    </section>
+
+    <section id="fixes" aria-labelledby="fixes-title">
+      <p class="section-no">03 / squashed bugs</p>
+      <h2 id="fixes-title">major fixes</h2>
+      <ul class="changes">
+        <li>♡ folders stay full — v1 worked out which draft was which from a hash that drifted whenever tumblr touched a draft, so a folder could show a count &amp; open empty. v2 gives every draft a stable id &amp; fallbacks, so what you filed stays filed.</li>
+        <li>♡ your filter sticks — flipping through your drafts used to drop the active folder back to all. it survives the whole session now.</li>
+        <li>♡ no more refresh hijack — v1 auto-scrolled your entire list on every refresh just to recount. that's gone; nothing moves until you ask it to.</li>
+      </ul>
+    </section>
+
+    <section id="already-installed" aria-labelledby="upgrade-title">
+      <p class="section-no">04 / if you already installed v1</p>
+      <h2 id="upgrade-title">coming from v1</h2>
+      <p>already on v1? there's nothing to re-download. v2 replaced v1 on the same gist link your copy already watches, so your manager picks it up like any normal update. no need to delete your v1 first — this is an upgrade, not a swap. not sure what you're running? the version number's in your manager.</p>
+      <p>one thing that hasn't changed: your folders live in your browser, not on tumblr. v2 adds export &amp; import so you can finally back them up &amp; carry them around — v1 never had a way to.</p>
+    </section>
+
+    <section id="help" aria-labelledby="help-title">
+      <p class="section-no">05 / quick answers</p>
+      <h2 id="help-title">a few useful notes</h2>
+      <dl class="faq">
+        <dt>will it work in the tumblr app?</dt><dd>nope. open tumblr in a browser that runs your userscript manager.</dd>
+        <dt>does deleting a folder delete my drafts?</dt><dd>no. it just removes the folder — your drafts stay put in tumblr.</dd>
+        <dt>do my folders follow me to a new browser?</dt><dd>they live in that browser's storage. v2 has export &amp; import, so you can carry them over by hand.</dd>
+        <dt>do i need to redo anything to get v2?</dt><dd>no. the same gist link doubles as the update source, so v2 arrived as a normal update. managers aren't instant about checking — peek at the installed version before you troubleshoot.</dd>
+        <dt>why is endless scrolling required?</dt><dd>the organizer walks your drafts page by page to count them. with tumblr's endless scrolling off there's only one page, so the scan &amp; the counts can't do their job.</dd>
+      </dl>
+    </section>
+
+    <footer class="footer">
+      <p>coded by gwyn &amp; grimm. for questions, reach <a href="https://www.tumblr.com/ohisms">@ohisms</a>. <a href="https://polyformproject.org/licenses/strict/1.0.0">license</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>
