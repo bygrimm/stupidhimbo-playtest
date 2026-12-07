@@ -11,6 +11,7 @@ const text = () =>
     .replace(/<[^>]+>/g, ' ')
     .replace(/&amp;/g, '&')
     .replace(/&nbsp;/g, ' ')
+    .replace(/\u0332/g, '') // combining underline used for the wonkified words
     .replace(/\s+/g, ' ');
 const official = 'https://gist.githubusercontent.com/bygrimm/cf825b300e7c0cad504b0a5b8525d50d/raw/draft-organizer.user.js';
 
@@ -28,8 +29,8 @@ test('one semantic tutorial, not a Carrd navigation shell', () => {
 test('the site reads as a launched version two page', () => {
   const page = html();
   assert.match(page, /version two is out/i);
-  assert.match(page, /what's new in v2/i);
-  assert.match(page, /major fixes/i);
+  assert.match(page, /new in v2/i);
+  assert.match(page, /squashed bugs/i);
   assert.doesNotMatch(page, /\btest\b/i, 'no public "test" version may be mentioned');
   assert.doesNotMatch(page, /still installs v1|preview only|not released|on its way/i);
 });
@@ -102,14 +103,19 @@ test('every ampersand is bold and lifted, never a bare character', () => {
 test('the copy carries the typographic layer', () => {
   const page = html();
   const css = fs.readFileSync(path.join(root, 'style.css'), 'utf8');
-  assert.ok((page.match(/<em>/g) || []).length >= 4, 'expected italic asides');
-  assert.ok((page.match(/<u>/g) || []).length >= 2, 'expected underlined phrases');
-  assert.ok((page.match(/<strong>/g) || []).length >= 8, 'expected bold feature leads');
+  assert.ok((page.match(/<em>/g) || []).length >= 8, 'expected italic asides');
+  assert.ok((page.match(/<strong>/g) || []).length >= 10, 'expected bold feature leads');
   assert.ok((page.match(/class="accent"/g) || []).length >= 2, 'expected accent-coloured words');
+  assert.ok((page.match(/\u0332/g) || []).length >= 60, 'expected the combining-underline runs from the reference post');
+  assert.match(page, /[𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃]/, 'expected a script-capital heading letter');
+  assert.match(page, /᭪/, 'expected the divider glyph');
+  assert.match(page, /<blockquote/, 'expected a pulled-out aside');
+  assert.ok((page.match(/class="flourish"/g) || []).length >= 4, 'expected flourish rules between sections');
   assert.match(css, /\.amp\s*\{[^}]*font-weight:\s*700/);
   assert.match(css, /\.amp\s*\{[^}]*color:/);
   assert.match(css, /\.accent\s*\{/);
-  assert.match(css, /u\s*\{[^}]*text-decoration-color/);
+  assert.match(css, /\.flourish\s*\{/);
+  assert.match(css, /blockquote\s*\{/);
 });
 
 test('every figure is a real local file, labelled, and nothing is orphaned', () => {
@@ -127,16 +133,20 @@ test('every figure is a real local file, labelled, and nothing is orphaned', () 
   assert.doesNotMatch(page, /image0[1-6]ef8a|cardef8a/);
 });
 
-test('body copy is lowercase with no visible image captions', () => {
+test('body prose stays lowercase under the decoration', () => {
   const page = html();
   assert.doesNotMatch(page, /<figcaption[\s>]/i);
   const body = page.split(/<body[^>]*>/)[1] || '';
-  const text = body
+  // the reference post shouts inside bold/italic runs; plain prose stays lowercase
+  const plain = body
     .replace(/<h1[^>]*>[\s\S]*?<\/h1>/g, ' ')
+    .replace(/<strong>[\s\S]*?<\/strong>/g, ' ')
+    .replace(/<em>[\s\S]*?<\/em>/g, ' ')
+    .replace(/<span class="accent">[\s\S]*?<\/span>/g, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&amp;/g, '&');
-  const caps = text.match(/\b[A-Z][A-Za-z0-9']*\b/g) || [];
-  assert.deepEqual(caps, [], `uppercase words in body copy: ${caps.join(', ')}`);
+  const caps = plain.match(/\b[A-Z][A-Za-z0-9']*\b/g) || [];
+  assert.deepEqual(caps, [], `uppercase words in plain copy: ${caps.join(', ')}`);
 });
 
 test('Pages stays on the existing playtest domain', () => {
