@@ -43,6 +43,16 @@ test('only the official release URL is installable', () => {
   assert.doesNotMatch(page, /href="[^"]*test[^"]*"/i);
 });
 
+test('the page only sends people to ohisms, ko-fi and the download', () => {
+  const page = html();
+  const external = [...new Set([...page.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => m[1]))].sort();
+  assert.deepEqual(external, [
+    'https://gist.githubusercontent.com/bygrimm/cf825b300e7c0cad504b0a5b8525d50d/raw/draft-organizer.user.js',
+    'https://ko-fi.com/ohisms',
+    'https://www.tumblr.com/ohisms',
+  ], 'three outbound links and nothing else — no store pages, no license offsite');
+});
+
 test('features, fixes & requirements are honest', () => {
   const copy = text();
   const page = html();
