@@ -49,7 +49,26 @@ test('features, fixes & requirements are honest', () => {
   assert.match(page, /don'?t yet gather every off-screen draft/i);
   assert.match(page, /stable id/);
   assert.doesNotMatch(page, /pinning|pin drafts/i, 'no pinning claims: neither build has pin code');
-  assert.doesNotMatch(page, /theme picker/i, 'no theme picker claims: neither build has themes');
+});
+
+test('the v2-only features are all described', () => {
+  const page = html();
+  // search landed in test.54 and shipped as a headline v2 feature
+  assert.match(page, /search by post or blog/i);
+  assert.match(page, /nothing is fetched/i);
+  // the single ledge, two rows (test.53's layout)
+  assert.match(page, /one ledge, two rows/i);
+  for (const label of ['export', 'import', 're-scan', 'search', 'select visible', 'move selected to', 'clear']) {
+    assert.ok(page.toLowerCase().includes(label), `ledge control "${label}" missing from copy`);
+  }
+  // nine palettes, named in full
+  assert.match(page, /nine panel themes/i);
+  for (const theme of ['night', 'graphite', 'porcelain', 'parchment', 'rosewater', 'swamp', 'mulberry', 'ember', 'lagoon']) {
+    assert.ok(new RegExp(`\\b${theme}\\b`).test(page), `theme "${theme}" missing from copy`);
+  }
+  // bulk moves and the picker still described
+  assert.match(page, /bulk moves/i);
+  assert.match(page, /54-brick palette/);
 });
 
 test('v1 users get a clean upgrade path', () => {
@@ -57,19 +76,22 @@ test('v1 users get a clean upgrade path', () => {
   assert.match(page, /nothing to re-download/i);
   assert.match(page, /no need to delete/i);
   assert.match(page, /the same gist link/i);
+  assert.match(page, /folders come across with the update/i, 'folders survive v1 -> v2 (same storage key)');
   assert.doesNotMatch(page, /delete it before re-installing/i);
 });
 
-test('only two clearly labelled instructional images ship', () => {
+test('only the four current shots ship, each labelled', () => {
   const page = html();
   const imgs = [...page.matchAll(/<img\s+([^>]+)>/g)].map((m) => m[1]);
-  assert.equal(imgs.length, 2);
-  for (const [i, file] of ['image05ef8a.png', 'image02ef8a.png'].entries()) {
-    assert.match(imgs[i], new RegExp(`src="assets/images/${file.replace('.', '\\.')}`));
+  assert.equal(imgs.length, 4);
+  const files = ['panel-tour.png', 'search-match.png', 'palette.png', 'themes.png'];
+  for (const [i, file] of files.entries()) {
+    assert.match(imgs[i], new RegExp(`src="assets/images/${file.replace('.', '\\.')}"`), `figure ${i + 1} should be ${file}`);
     assert.match(imgs[i], /alt="[^"]{30,}"/);
-    assert.ok(fs.existsSync(path.join(root, 'assets', 'images', file)));
+    assert.ok(fs.existsSync(path.join(root, 'assets', 'images', file)), `${file} missing from assets`);
   }
-  assert.doesNotMatch(page, /image01ef8a|image03ef8a|image04ef8a|image06ef8a|cardef8a/);
+  assert.match(imgs[3], /night, ember, mulberry, parchment &amp; lagoon/, 'theme figure names its order');
+  assert.doesNotMatch(page, /image01ef8a|image02ef8a|image03ef8a|image04ef8a|image05ef8a|image06ef8a|cardef8a/);
 });
 
 test('body copy is lowercase with no visible image captions', () => {
@@ -99,6 +121,7 @@ test('readable status-page palette and responsive reading layout', () => {
   assert.match(css, /@media\s*\(max-width:\s*600px\)/);
   assert.match(css, /:focus-visible/);
   assert.match(css, /prefers-reduced-motion/);
+  assert.match(css, /\.figure-narrow/, 'the palette shot must not be stretched to full width');
   assert.doesNotMatch(css, /text-transform:\s*uppercase/);
 });
 
@@ -106,7 +129,8 @@ test('deployment includes no stale Carrd assets or private builds', () => {
   const obsolete = [
     'fonts.googleapis.com', 'fonts.gstatic.com', 'gist.githubusercontent.com',
     'assets/images/cardef8a.jpg', 'assets/images/image01ef8a.png',
-    'assets/images/image03ef8a.png', 'assets/images/image04ef8a.png',
+    'assets/images/image02ef8a.png', 'assets/images/image03ef8a.png',
+    'assets/images/image04ef8a.png', 'assets/images/image05ef8a.png',
     'assets/images/image06ef8a.png',
   ];
   for (const name of obsolete) {

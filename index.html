@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="draft organizer v2 — folders, colors, backup &amp; bulk moves for tumblr drafts. install guide &amp; what's new in version two.">
+  <meta name="description" content="draft organizer v2 — folders, colors, themes, search &amp; bulk moves for tumblr drafts. install guide &amp; what's new in version two.">
   <title>Draft Organizer v2 | Grimm's guide</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -14,7 +14,7 @@
     <header class="intro">
       <p class="eyebrow">gwyn &amp; grimm / tumblr tools / version two</p>
       <h1>Draft Organizer</h1>
-      <p>folders for your tumblr drafts page. make them, color them, back them up, &amp; move whole handfuls of drafts at once. everything saves in your own browser — nothing leaves your device.</p>
+      <p>folders for your tumblr drafts page. make them, color them, search them, theme the panel, back them up, &amp; move whole handfuls of drafts at once. everything saves in your own browser — nothing leaves your device.</p>
       <p class="release">version two is out ! new here? the button below installs it. already on v1? that same button is your update — nothing to re-do.</p>
       <a id="install-link" class="install-link" href="https://gist.githubusercontent.com/bygrimm/cf825b300e7c0cad504b0a5b8525d50d/raw/draft-organizer.user.js">install v2 <span aria-hidden="true">↗</span></a>
       <p class="fine">it opens the raw code page — that's normal ! your userscript manager should pop up &amp; offer to install it.</p>
@@ -40,19 +40,28 @@
       <p class="section-no">02 / new in v2</p>
       <h2 id="use-title">what's new in v2</h2>
       <ul class="changes">
-        <li>♡ folders, roomier — hit + folder, file drafts with ➜, &amp; use the ⇅ popup to reorder, rename, &amp; recolor. long folder rows scroll inside the panel instead of running off it.</li>
+        <li>♡ folders, roomier — hit + folder, file a draft with ➜, &amp; use the ⇅ popup to rename, recolor &amp; reorder. long folder rows scroll inside the panel instead of running off it.</li>
         <li>♡ 54 unnamed color bricks — pick a color per folder from a 54-brick palette. v1's 10 named colors are gone, no preset names to scroll past.</li>
-        <li>♡ bulk moves — tick the drafts you can see &amp; move them all at once with the bulk bar; they uncheck themselves after.</li>
+        <li>♡ one ledge, two rows — export / import / the ⟳ re-scan press / search / the theme dropdown across the top, &amp; select visible / n selected / move selected to… / clear underneath.</li>
+        <li>♡ bulk moves — tick the drafts you can see &amp; move the lot at once from that ledge; they uncheck themselves after.</li>
+        <li>♡ search by post or blog — paste a post's url &amp; it keeps only the drafts you made from it. type a blog name &amp; it keeps the drafts reblogged from that blog. anything else is a plain text match. it reads what's already on the page, so nothing is fetched &amp; nothing leaves your browser.</li>
+        <li>♡ nine panel themes — night, graphite, porcelain, parchment, rosewater, swamp, mulberry, ember &amp; lagoon, straight from the dropdown beside re-scan. it keeps the one you pick.</li>
         <li>♡ backup &amp; restore — export your folders to a json file &amp; import them back later. import shows a preview before changing anything, &amp; v1 never had either.</li>
-        <li>♡ scan on your terms — hit scan &amp; it walks your drafts page by page for the full count, then puts you back at the top. a stopped scan won't pretend it finished.</li>
+        <li>♡ scan on your terms — hit ⟳ &amp; it walks your drafts page by page for the full count, then puts you back at the top. a stopped scan won't pretend it finished.</li>
         <li>♡ it remembers where you were — your active folder filter sticks around for the session while you flip through pages.</li>
         <li>♡ one honest limit — folder views still only filter the drafts loaded on the page. they don't yet gather every off-screen draft into one list.</li>
       </ul>
       <figure>
-        <img src="assets/images/image05ef8a.png" width="678" height="402" loading="lazy" alt="example screenshot — the drafts page before any folders, with the all chip, the + folder button, &amp; the drafts found count.">
+        <img src="assets/images/panel-tour.png" width="596" height="614" loading="lazy" alt="example screenshot — the organizer panel above a drafts page: folder chips with counts, the two-row control ledge, &amp; a draft filed in a folder.">
       </figure>
       <figure>
-        <img src="assets/images/image02ef8a.png" width="678" height="454" loading="lazy" alt="example screenshot — colored folder chips with counts, one folder selected, &amp; a draft filed under it.">
+        <img src="assets/images/search-match.png" width="596" height="652" loading="lazy" alt="example screenshot — the search row open with a blog name typed in &amp; a match count, leaving only the draft made from that blog on the page.">
+      </figure>
+      <figure class="figure-narrow">
+        <img src="assets/images/palette.png" width="236" height="398" loading="lazy" alt="example screenshot — the folder color popup: a grid of color bricks, a no color button, &amp; a hex field beside a use button.">
+      </figure>
+      <figure>
+        <img src="assets/images/themes.png" width="558" height="977" loading="lazy" alt="example screenshot — the same panel in five of the nine themes, top to bottom: night, ember, mulberry, parchment &amp; lagoon.">
       </figure>
     </section>
 
@@ -70,7 +79,7 @@
       <p class="section-no">04 / if you already installed v1</p>
       <h2 id="upgrade-title">coming from v1</h2>
       <p>already on v1? there's nothing to re-download. v2 replaced v1 on the same gist link your copy already watches, so your manager picks it up like any normal update. no need to delete your v1 first — this is an upgrade, not a swap. not sure what you're running? the version number's in your manager.</p>
-      <p>one thing that hasn't changed: your folders live in your browser, not on tumblr. v2 adds export &amp; import so you can finally back them up &amp; carry them around — v1 never had a way to.</p>
+      <p>your folders come across with the update — nothing to re-file. they still live in your browser rather than on tumblr, &amp; v2 adds export &amp; import so you can finally back them up &amp; carry them around. v1 never had a way to.</p>
     </section>
 
     <section id="help" aria-labelledby="help-title">
@@ -81,6 +90,8 @@
         <dt>does deleting a folder delete my drafts?</dt><dd>no. it just removes the folder — your drafts stay put in tumblr.</dd>
         <dt>do my folders follow me to a new browser?</dt><dd>they live in that browser's storage. v2 has export &amp; import, so you can carry them over by hand.</dd>
         <dt>do i need to redo anything to get v2?</dt><dd>no. the same gist link doubles as the update source, so v2 arrived as a normal update. managers aren't instant about checking — peek at the installed version before you troubleshoot.</dd>
+        <dt>how does search find a draft?</dt><dd>paste a link to the post you reblogged, or type the blog's name, &amp; everything that doesn't match gets hidden. it only sees what's on the page, so a draft that's scrolled out of view turns up once it loads again.</dd>
+        <dt>can i change how the panel looks?</dt><dd>yes — the theme dropdown carries nine palettes &amp; remembers the one you pick.</dd>
         <dt>why is endless scrolling required?</dt><dd>the organizer walks your drafts page by page to count them. with tumblr's endless scrolling off there's only one page, so the scan &amp; the counts can't do their job.</dd>
       </dl>
     </section>
