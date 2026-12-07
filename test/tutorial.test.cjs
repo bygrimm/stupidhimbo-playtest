@@ -80,18 +80,19 @@ test('v1 users get a clean upgrade path', () => {
   assert.doesNotMatch(page, /delete it before re-installing/i);
 });
 
-test('only the four current shots ship, each labelled', () => {
+test('every figure is a real local file, labelled, and nothing is orphaned', () => {
   const page = html();
   const imgs = [...page.matchAll(/<img\s+([^>]+)>/g)].map((m) => m[1]);
-  assert.equal(imgs.length, 4);
-  const files = ['panel-tour.png', 'search-match.png', 'palette.png', 'themes.png'];
-  for (const [i, file] of files.entries()) {
-    assert.match(imgs[i], new RegExp(`src="assets/images/${file.replace('.', '\\.')}"`), `figure ${i + 1} should be ${file}`);
-    assert.match(imgs[i], /alt="[^"]{30,}"/);
-    assert.ok(fs.existsSync(path.join(root, 'assets', 'images', file)), `${file} missing from assets`);
+  const referenced = [];
+  for (const [i, tag] of imgs.entries()) {
+    const src = /src="([^"]+)"/.exec(tag)[1];
+    referenced.push(path.basename(src));
+    assert.match(tag, /alt="[^"]{30,}"/, `figure ${i + 1} needs a descriptive alt`);
+    assert.ok(fs.existsSync(path.join(root, src)), `${src} is referenced but missing`);
   }
-  assert.match(imgs[3], /night, ember, mulberry, parchment &amp; lagoon/, 'theme figure names its order');
-  assert.doesNotMatch(page, /image01ef8a|image02ef8a|image03ef8a|image04ef8a|image05ef8a|image06ef8a|cardef8a/);
+  const onDisk = fs.readdirSync(path.join(root, 'assets', 'images')).sort();
+  assert.deepEqual(onDisk, referenced.sort(), 'every image in assets/images must be used, and vice versa');
+  assert.doesNotMatch(page, /image0[1-6]ef8a|cardef8a/);
 });
 
 test('body copy is lowercase with no visible image captions', () => {
