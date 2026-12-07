@@ -4,6 +4,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
 const html = () => fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+// visible copy with markup stripped, so assertions survive <em>/<strong>/<span> wrapping
+const text = () =>
+  html()
+    .split(/<body[^>]*>/)[1]
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ');
 const official = 'https://gist.githubusercontent.com/bygrimm/cf825b300e7c0cad504b0a5b8525d50d/raw/draft-organizer.user.js';
 
 test('one semantic tutorial, not a Carrd navigation shell', () => {
@@ -35,49 +43,73 @@ test('only the official release URL is installable', () => {
 });
 
 test('features, fixes & requirements are honest', () => {
+  const copy = text();
   const page = html();
-  assert.match(page, /chrome|firefox/i);
-  assert.match(page, /iphone/i);
-  assert.match(page, /android/i);
-  assert.match(page, /the tumblr app can'?t run userscripts/i);
-  assert.match(page, /54 unnamed color/);
-  assert.match(page, /10 named colors/);
-  assert.match(page, /export (&amp;|and) import/);
-  assert.match(page, /endless scrolling/i);
-  assert.match(page, /has to be on/);
-  assert.match(page, /drafts loaded on the page/i);
-  assert.match(page, /don'?t yet gather every off-screen draft/i);
-  assert.match(page, /stable id/);
+  assert.match(copy, /chrome|firefox/i);
+  assert.match(copy, /iphone/i);
+  assert.match(copy, /android/i);
+  assert.match(copy, /the tumblr app can'?t run userscripts/i);
+  assert.match(copy, /54 nameless bricks/);
+  assert.match(copy, /ten named colors/);
+  assert.match(copy, /export & import/);
+  assert.match(copy, /endless scrolling/i);
+  assert.match(copy, /has to be on/);
+  assert.match(copy, /drafts that are loaded/i);
+  assert.match(copy, /can'?t gather every off-screen draft/i);
+  assert.match(copy, /stable id/);
   assert.doesNotMatch(page, /pinning|pin drafts/i, 'no pinning claims: neither build has pin code');
 });
 
 test('the v2-only features are all described', () => {
-  const page = html();
+  const copy = text();
   // search landed in test.54 and shipped as a headline v2 feature
-  assert.match(page, /search by post or blog/i);
-  assert.match(page, /nothing is fetched/i);
+  assert.match(copy, /search by post or blog/i);
+  assert.match(copy, /nothing is fetched/i);
   // the single ledge, two rows (test.53's layout)
-  assert.match(page, /one ledge, two rows/i);
+  assert.match(copy, /one ledge, two rows/i);
   for (const label of ['export', 'import', 're-scan', 'search', 'select visible', 'move selected to', 'clear']) {
-    assert.ok(page.toLowerCase().includes(label), `ledge control "${label}" missing from copy`);
+    assert.ok(copy.toLowerCase().includes(label), `ledge control "${label}" missing from copy`);
   }
   // nine palettes, named in full
-  assert.match(page, /nine panel themes/i);
+  assert.match(copy, /nine panel themes/i);
   for (const theme of ['night', 'graphite', 'porcelain', 'parchment', 'rosewater', 'swamp', 'mulberry', 'ember', 'lagoon']) {
-    assert.ok(new RegExp(`\\b${theme}\\b`).test(page), `theme "${theme}" missing from copy`);
+    assert.ok(new RegExp(`\\b${theme}\\b`).test(copy), `theme "${theme}" missing from copy`);
   }
-  // bulk moves and the picker still described
-  assert.match(page, /bulk moves/i);
-  assert.match(page, /54-brick palette/);
+  // bulk moves and the brick picker still described
+  assert.match(copy, /bulk moves/i);
+  assert.match(copy, /54 nameless bricks/);
 });
 
 test('v1 users get a clean upgrade path', () => {
   const page = html();
-  assert.match(page, /nothing to re-download/i);
-  assert.match(page, /no need to delete/i);
-  assert.match(page, /the same gist link/i);
-  assert.match(page, /folders come across with the update/i, 'folders survive v1 -> v2 (same storage key)');
+  const copy = text();
+  assert.match(copy, /nothing to re-download/i);
+  assert.match(copy, /no need to delete/i);
+  assert.match(copy, /the same gist link/i);
+  assert.match(copy, /folders come across with the update/i, 'folders survive v1 -> v2 (same storage key)');
   assert.doesNotMatch(page, /delete it before re-installing/i);
+});
+
+test('every ampersand is bold and lifted, never a bare character', () => {
+  const page = html();
+  const wrapped = (page.match(/<span class="amp">&amp;<\/span>/g) || []).length;
+  const total = (page.split('&amp;').length - 1) - 0;
+  assert.ok(wrapped > 20, `expected the ampersand spans, found ${wrapped}`);
+  assert.equal(total, wrapped, 'an &amp; sits outside a .amp span (check attribute text too)');
+  assert.doesNotMatch(page, /[^;]&(?![a-z]+;)/, 'raw & in source');
+});
+
+test('the copy carries the typographic layer', () => {
+  const page = html();
+  const css = fs.readFileSync(path.join(root, 'style.css'), 'utf8');
+  assert.ok((page.match(/<em>/g) || []).length >= 4, 'expected italic asides');
+  assert.ok((page.match(/<u>/g) || []).length >= 2, 'expected underlined phrases');
+  assert.ok((page.match(/<strong>/g) || []).length >= 8, 'expected bold feature leads');
+  assert.ok((page.match(/class="accent"/g) || []).length >= 2, 'expected accent-coloured words');
+  assert.match(css, /\.amp\s*\{[^}]*font-weight:\s*700/);
+  assert.match(css, /\.amp\s*\{[^}]*color:/);
+  assert.match(css, /\.accent\s*\{/);
+  assert.match(css, /u\s*\{[^}]*text-decoration-color/);
 });
 
 test('every figure is a real local file, labelled, and nothing is orphaned', () => {

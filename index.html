@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="draft organizer v2 — folders, colors, themes, search &amp; bulk moves for tumblr drafts. install guide &amp; what's new in version two.">
+  <meta name="description" content="draft organizer v2 — folders, colors, themes, search and bulk moves for tumblr drafts. install guide and what's new in version two.">
   <title>Draft Organizer v2 | Grimm's guide</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -12,12 +12,12 @@
   <a class="skip" href="#content">skip to guide</a>
   <main id="content" class="guide">
     <header class="intro">
-      <p class="eyebrow">gwyn &amp; grimm / tumblr tools / version two</p>
+      <p class="eyebrow">gwyn <span class="amp">&amp;</span> grimm / tumblr tools / version two</p>
       <h1>Draft Organizer</h1>
-      <p>folders for your tumblr drafts page. make them, color them, search them, theme the panel, back them up, &amp; move whole handfuls of drafts at once. everything saves in your own browser — nothing leaves your device.</p>
-      <p class="release">version two is out ! new here? the button below installs it. already on v1? that same button is your update — nothing to re-do.</p>
+      <p>folders for your tumblr drafts page. make them, color them, search them, set the panel to a theme you can stand looking at, back the whole thing up, <span class="amp">&amp;</span> move a handful of drafts at once. it all saves in your own browser — <u>nothing leaves your device</u>.</p>
+      <p class="release">version two is out ! new here? the button below installs it. already on v1? that same button is your update — nothing to redo.</p>
       <a id="install-link" class="install-link" href="https://gist.githubusercontent.com/bygrimm/cf825b300e7c0cad504b0a5b8525d50d/raw/draft-organizer.user.js">install v2 <span aria-hidden="true">↗</span></a>
-      <p class="fine">it opens the raw code page — that's normal ! your userscript manager should pop up &amp; offer to install it.</p>
+      <p class="fine">it opens the raw code page — that's normal ! your userscript manager should pop up <span class="amp">&amp;</span> offer to install it.</p>
     </header>
 
     <nav class="contents" aria-label="on this page">
@@ -28,37 +28,37 @@
       <p class="section-no">01 / start here</p>
       <h2 id="install-title">install it</h2>
       <ol class="steps">
-        <li>grab a userscript manager first — <a href="https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo?hl=en">tampermonkey on chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/tampermonkey/">firefox</a>, the free userscripts app on iphone/ipad ( open it once &amp; switch on its safari extension ), or firefox + violentmonkey on android.</li>
-        <li>hit the install button up top in that same browser &amp; confirm when your manager asks. iphone folks — allow the userscripts extension on tumblr when it prompts you.</li>
-        <li>go to tumblr.com/drafts &amp; refresh. the folder panel shows up above your drafts. browser only — the tumblr app can't run userscripts.</li>
+        <li>get a userscript manager first — <a href="https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo?hl=en">tampermonkey on chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/tampermonkey/">firefox</a>, the free userscripts app on iphone <span class="amp">&amp;</span> ipad <em>( open it once, switch on its safari extension )</em>, or firefox <span class="amp">&amp;</span> violentmonkey on android.</li>
+        <li>hit the install button up top in that same browser, <span class="amp">&amp;</span> say yes when your manager asks. iphone folks, allow the extension on tumblr when it prompts.</li>
+        <li>open tumblr.com/drafts <span class="amp">&amp;</span> refresh. the panel appears above your drafts. browser only — <em>the tumblr app can't run userscripts.</em></li>
       </ol>
-      <p class="note">one setup step you can't skip: <strong>endless scrolling has to be on</strong> ( settings → dashboard ). the organizer walks your drafts page by page to count them, &amp; with endless scrolling off there's only one page for it to walk.</p>
-      <p class="note">no panel? make sure the script's actually enabled in your manager &amp; refresh the drafts page.</p>
+      <p class="note">one thing you can't skip: <strong>endless scrolling has to be on</strong> <em>( settings → dashboard )</em>. the organizer counts your drafts by walking the page, <span class="amp">&amp;</span> with endless scrolling off there's only one page to walk.</p>
+      <p class="note">no panel? check the script is actually enabled in your manager, then refresh the drafts page.</p>
     </section>
 
     <section id="use" aria-labelledby="use-title">
       <p class="section-no">02 / new in v2</p>
       <h2 id="use-title">what's new in v2</h2>
       <ul class="changes">
-        <li>♡ folders, roomier — hit + folder, file a draft with ➜, &amp; use the ⇅ popup to rename, recolor &amp; reorder. long folder rows scroll inside the panel instead of running off it.</li>
-        <li>♡ 54 unnamed color bricks — pick a color per folder from a 54-brick palette. v1's 10 named colors are gone, no preset names to scroll past.</li>
-        <li>♡ one ledge, two rows — export / import / the ⟳ re-scan press / search / the theme dropdown across the top, &amp; select visible / n selected / move selected to… / clear underneath.</li>
-        <li>♡ bulk moves — tick the drafts you can see &amp; move the lot at once from that ledge; they uncheck themselves after.</li>
-        <li>♡ search by post or blog — paste a post's url &amp; it keeps only the drafts you made from it. type a blog name &amp; it keeps the drafts reblogged from that blog. anything else is a plain text match. it reads what's already on the page, so nothing is fetched &amp; nothing leaves your browser.</li>
-        <li>♡ nine panel themes — night, graphite, porcelain, parchment, rosewater, swamp, mulberry, ember &amp; lagoon, straight from the dropdown beside re-scan. it keeps the one you pick.</li>
-        <li>♡ backup &amp; restore — export your folders to a json file &amp; import them back later. import shows a preview before changing anything, &amp; v1 never had either.</li>
-        <li>♡ scan on your terms — hit ⟳ &amp; it walks your drafts page by page for the full count, then puts you back at the top. a stopped scan won't pretend it finished.</li>
-        <li>♡ it remembers where you were — your active folder filter sticks around for the session while you flip through pages.</li>
-        <li>♡ one honest limit — folder views still only filter the drafts loaded on the page. they don't yet gather every off-screen draft into one list.</li>
+        <li>♡ <strong>roomier folders</strong> — hit + folder, file a draft with ➜, <span class="amp">&amp;</span> use the ⇅ popup to rename, recolor <span class="amp">&amp;</span> reorder. past three rows the wall scrolls inside the panel instead of shoving your drafts down the page.</li>
+        <li>♡ <strong>54 nameless bricks</strong> — one color per folder, picked off a grid. v1's ten <em>named</em> colors are gone, so there's nothing to read before you can choose.</li>
+        <li>♡ <strong>one ledge, two rows</strong> — export, import, ⟳ re-scan, search <span class="amp">&amp;</span> the theme dropdown up top; select visible, n selected, move selected to… <span class="amp">&amp;</span> clear underneath. everything you press lives in the same place now.</li>
+        <li>♡ <strong>bulk moves</strong> — tick what's on screen, move the lot, <span class="amp">&amp;</span> the ticks clear themselves. no unticking eleven boxes by hand.</li>
+        <li>♡ <strong>search by post or blog</strong> — paste the url of a post you reblogged <span class="amp">&amp;</span> only the drafts you made from it stay on screen. type a blog name <span class="amp">&amp;</span> you get everything reblogged from that blog. anything else is a plain text match. it reads the cards already on your page, so <u>nothing is fetched</u> <span class="amp">&amp;</span> nothing leaves your browser.</li>
+        <li>♡ <strong>nine panel themes</strong> — <span class="accent">night</span>, graphite, porcelain, parchment, rosewater, swamp, mulberry, ember <span class="amp">&amp;</span> lagoon. one dropdown beside re-scan, <span class="amp">&amp;</span> <em>it remembers what you picked</em>.</li>
+        <li>♡ <strong>backup <span class="amp">&amp;</span> restore</strong> — export your folders as a json file, import them back whenever. import shows you the plan before it touches anything, so a wrong file can't quietly rearrange your folders.</li>
+        <li>♡ <strong>scan on your terms</strong> — ⟳ walks the whole drafts page for a real count, then puts you back at the top. stop it halfway <span class="amp">&amp;</span> it tells you it stopped instead of pretending it finished.</li>
+        <li>♡ <strong>it remembers where you were</strong> — pick a folder, flip to another page, come back: still on that folder.</li>
+        <li>♡ <strong>one honest limit</strong> — a folder still only filters the drafts that are loaded. it can't gather every off-screen draft into one view yet. <em>we'd rather say so than let you find out.</em></li>
       </ul>
       <figure>
-        <img src="assets/images/panel.png" width="1142" height="398" loading="lazy" alt="example screenshot — the organizer panel in the default night theme: folder chips with counts, the two-row control ledge, &amp; the drafts found count.">
+        <img src="assets/images/panel.png" width="1142" height="398" loading="lazy" alt="example screenshot — the organizer panel in the default night theme: folder chips with their counts, the two-row control ledge, and the drafts found count.">
       </figure>
       <figure>
-        <img src="assets/images/themes.png" width="1142" height="1634" loading="lazy" alt="example screenshot — the same panel in four of the nine themes, top to bottom: ember, mulberry, parchment &amp; rosewater.">
+        <img src="assets/images/themes.png" width="1142" height="1634" loading="lazy" alt="example screenshot — the same panel in four of the nine themes, top to bottom: ember, mulberry, parchment and rosewater.">
       </figure>
       <figure class="figure-narrow">
-        <img src="assets/images/palette.png" width="446" height="766" loading="lazy" alt="example screenshot — the folder color popup: a grid of color bricks, a no color button, &amp; a hex field beside a use button.">
+        <img src="assets/images/palette.png" width="446" height="766" loading="lazy" alt="example screenshot — the folder color popup: a grid of color bricks, a no color button, and a hex field beside a use button.">
       </figure>
     </section>
 
@@ -66,17 +66,17 @@
       <p class="section-no">03 / squashed bugs</p>
       <h2 id="fixes-title">major fixes</h2>
       <ul class="changes">
-        <li>♡ folders stay full — v1 worked out which draft was which from a hash that drifted whenever tumblr touched a draft, so a folder could show a count &amp; open empty. v2 gives every draft a stable id &amp; fallbacks, so what you filed stays filed.</li>
-        <li>♡ your filter sticks — flipping through your drafts used to drop the active folder back to all. it survives the whole session now.</li>
-        <li>♡ no more refresh hijack — v1 auto-scrolled your entire list on every refresh just to recount. that's gone; nothing moves until you ask it to.</li>
+        <li>♡ <strong>folders stay full</strong> — v1 guessed which draft was which from a hash, <span class="amp">&amp;</span> tumblr kept moving the hash. folders would show a count, then open empty. v2 files each draft under a stable id with fallbacks, so what you filed stays filed.</li>
+        <li>♡ <strong>your filter sticks</strong> — turn a page in v1 <span class="amp">&amp;</span> the filter dropped back to all. it holds for the whole session now.</li>
+        <li>♡ <strong>no more refresh hijack</strong> — v1 scrolled your entire list on every reload just to recount. that's gone. nothing moves unless you press something.</li>
       </ul>
     </section>
 
     <section id="already-installed" aria-labelledby="upgrade-title">
       <p class="section-no">04 / if you already installed v1</p>
       <h2 id="upgrade-title">coming from v1</h2>
-      <p>already on v1? there's nothing to re-download. v2 replaced v1 on the same gist link your copy already watches, so your manager picks it up like any normal update. no need to delete your v1 first — this is an upgrade, not a swap. not sure what you're running? the version number's in your manager.</p>
-      <p>your folders come across with the update — nothing to re-file. they still live in your browser rather than on tumblr, &amp; v2 adds export &amp; import so you can finally back them up &amp; carry them around. v1 never had a way to.</p>
+      <p>already on v1? nothing to re-download. v2 went out on the same gist link your copy already watches, so your manager picks it up like any normal update. <strong>no need to delete v1 first</strong> — it's an upgrade, not a swap. not sure which you're on? the version sits in your manager.</p>
+      <p>your folders come across with the update, nothing to re-file. they still live in your browser rather than on tumblr, <span class="amp">&amp;</span> v2 adds export <span class="amp">&amp;</span> import so you can back them up <span class="amp">&amp;</span> carry them between machines. v1 never had a way to.</p>
     </section>
 
     <section id="help" aria-labelledby="help-title">
@@ -84,17 +84,17 @@
       <h2 id="help-title">a few useful notes</h2>
       <dl class="faq">
         <dt>will it work in the tumblr app?</dt><dd>nope. open tumblr in a browser that runs your userscript manager.</dd>
-        <dt>does deleting a folder delete my drafts?</dt><dd>no. it just removes the folder — your drafts stay put in tumblr.</dd>
-        <dt>do my folders follow me to a new browser?</dt><dd>they live in that browser's storage. v2 has export &amp; import, so you can carry them over by hand.</dd>
-        <dt>do i need to redo anything to get v2?</dt><dd>no. the same gist link doubles as the update source, so v2 arrived as a normal update. managers aren't instant about checking — peek at the installed version before you troubleshoot.</dd>
-        <dt>how does search find a draft?</dt><dd>paste a link to the post you reblogged, or type the blog's name, &amp; everything that doesn't match gets hidden. it only sees what's on the page, so a draft that's scrolled out of view turns up once it loads again.</dd>
-        <dt>can i change how the panel looks?</dt><dd>yes — the theme dropdown carries nine palettes &amp; remembers the one you pick.</dd>
-        <dt>why is endless scrolling required?</dt><dd>the organizer walks your drafts page by page to count them. with tumblr's endless scrolling off there's only one page, so the scan &amp; the counts can't do their job.</dd>
+        <dt>does deleting a folder delete my drafts?</dt><dd>no. it removes the folder, <span class="amp">&amp;</span> that's all. your drafts stay where they were in tumblr.</dd>
+        <dt>do my folders follow me to a new browser?</dt><dd>they live in that browser's storage. v2 has export <span class="amp">&amp;</span> import, so you can carry them over by hand.</dd>
+        <dt>do i need to redo anything to get v2?</dt><dd>no. the same gist link doubles as the update source, so v2 arrived as a normal update. managers aren't instant about checking, so <em>look at the installed version before you troubleshoot.</em></dd>
+        <dt>how does search find a draft?</dt><dd>paste a link to the post you reblogged, or type the blog's name, <span class="amp">&amp;</span> everything that doesn't match gets hidden. it only sees what's on the page, so a draft that's scrolled out of view turns up once it loads again.</dd>
+        <dt>can i change how the panel looks?</dt><dd>yes — the theme dropdown carries <span class="accent">nine palettes</span> <span class="amp">&amp;</span> remembers the one you pick.</dd>
+        <dt>why is endless scrolling required?</dt><dd>the organizer counts drafts by walking the page. with tumblr's endless scrolling off there's only one page, so the scan <span class="amp">&amp;</span> the counts can't do their job.</dd>
       </dl>
     </section>
 
     <footer class="footer">
-      <p>coded by gwyn &amp; grimm. for questions, reach <a href="https://www.tumblr.com/ohisms">@ohisms</a>. <a href="https://polyformproject.org/licenses/strict/1.0.0">license</a>.</p>
+      <p>coded by gwyn <span class="amp">&amp;</span> grimm. for questions, reach <a href="https://www.tumblr.com/ohisms">@ohisms</a>. <a href="https://polyformproject.org/licenses/strict/1.0.0">license</a>.</p>
     </footer>
   </main>
 </body>
