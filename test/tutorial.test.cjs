@@ -104,6 +104,13 @@ test('the install blurb cannot promise a prompt safari never gives', () => {
   assert.doesNotMatch(blurb, /should pop up/i, 'an unqualified popup promise is false on ios');
 });
 
+test('em dashes stay rationed', () => {
+  // rowan asked for the overuse gone (2026-12-07): periods, colons, commas and
+  // parens do the work a dash was doing. two is the ceiling, not a target.
+  const dashes = html().match(/\u2014/g) || [];
+  assert.ok(dashes.length <= 2, `found ${dashes.length} em dashes; the page allows two at most`);
+});
+
 test('punctuation is uniform: decorated marks, two spaces after, no stray sparkles', () => {
   const body = html().split(/<body[^>]*>/)[1];
   const marks = body.match(/[!?]/g) || [];
