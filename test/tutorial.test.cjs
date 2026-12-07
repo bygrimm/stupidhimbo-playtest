@@ -73,7 +73,6 @@ test('features, fixes & requirements are honest', () => {
 
 test('install splits by device, and each block owns its own steps', () => {
   const page = html();
-  const copy = text();
   // a no-js jump nav, one anchor per block, every target present
   for (const id of ['on-computer', 'on-phone', 'on-android']) {
     assert.match(page, new RegExp(`<a href="#${id}">`), `jump link to #${id} missing`);
@@ -84,11 +83,25 @@ test('install splits by device, and each block owns its own steps', () => {
     (m) => (m[1].match(/<li>/g) || []).length
   );
   assert.deepEqual(perBlock, [3, 5, 2], 'each device path keeps its own step count');
-  // the ios path has to name the step people actually fail on
-  assert.match(copy, /puzzle piece/i, 'the ios block must say where the install prompt lives');
-  assert.match(copy, /that is normal/i, 'the raw code page must be called normal, not implied');
-  assert.match(copy, /all websites/i, 'the ios extension needs All Websites');
-  assert.match(copy, /open it once/i, 'the ios app needs its scripts folder');
+  // the ios path has to name the step people actually fail on — and only that block may
+  const block = (id) => {
+    const m = page.match(new RegExp(`<div class="device" id="${id}">([\\s\\S]*?)</div>`));
+    return m ? m[1] : '';
+  };
+  const phone = block('on-phone');
+  assert.match(phone, /puzzle piece/i, 'the ios block must say where the install prompt lives');
+  assert.match(phone, /that is normal/i, 'the raw code page must be called normal, not implied');
+  assert.match(phone, /all websites/i, 'the ios extension needs All Websites');
+  assert.match(phone, /open it once/i, 'the ios app needs its scripts folder');
+  assert.doesNotMatch(block('on-computer'), /puzzle piece|all websites/i, 'desktop must not inherit phone steps');
+  assert.doesNotMatch(block('on-android'), /puzzle piece|all websites/i, 'android must not inherit ios steps');
+});
+
+test('the install blurb cannot promise a prompt safari never gives', () => {
+  const m = html().match(/<p class="fine">([\s\S]*?)<\/p>/);
+  const blurb = m ? m[1].replace(/<[^>]+>/g, '') : '';
+  assert.match(blurb, /on a phone/i, 'the blurb must say where phone users find the prompt');
+  assert.doesNotMatch(blurb, /should pop up/i, 'an unqualified popup promise is false on ios');
 });
 
 test('punctuation is uniform: decorated marks, two spaces after, no stray sparkles', () => {
