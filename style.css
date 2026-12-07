@@ -61,7 +61,7 @@ h1, h2 {
 h1 { font-size: clamp(3rem, 8vw, 4.8rem); color: #dbe6d4; }
 h2 { font-size: clamp(2.2rem, 6vw, 3rem); color: #dbe6d4; }
 p { margin: 0.4rem 0 0.95rem; }
-.amp { font-weight: 700; color: #e0e9dc; }
+.amp { font-weight: 700; color: #f0f5ec; }
 .accent { color: var(--link); }
 em { font-style: italic; color: #dbe6d4; }
 u { text-decoration-color: var(--link); text-underline-offset: 0.22em; }
