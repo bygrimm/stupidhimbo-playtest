@@ -159,8 +159,8 @@ test('body prose stays lowercase under the decoration', () => {
   assert.deepEqual(caps, [], `uppercase words in plain copy: ${caps.join(', ')}`);
 });
 
-test('Pages stays on the existing playtest domain', () => {
-  assert.equal(fs.readFileSync(path.join(root, 'CNAME'), 'utf8').trim(), 'playtest.stupidhimbo.com');
+test('Pages serves the tutorial from its own organizer domain', () => {
+  assert.equal(fs.readFileSync(path.join(root, 'CNAME'), 'utf8').trim(), 'organizer.stupidhimbo.com');
   assert.ok(fs.existsSync(path.join(root, '.nojekyll')));
 });
 
