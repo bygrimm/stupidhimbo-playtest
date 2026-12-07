@@ -30,13 +30,44 @@
     <section id="install" aria-labelledby="install-title">
       <p class="section-no">01 / start here</p>
       <h2 id="install-title">install it ⋆</h2>
-      <ol class="steps">
-        <li>get a u̲s̲e̲r̲s̲c̲r̲i̲p̲t̲ m̲a̲n̲a̲g̲e̲r̲ first — tampermonkey on chrome or firefox, the free userscripts app on iphone <span class="amp">&amp;</span> ipad <em>( open it once, switch on its safari extension )</em>, or firefox <span class="amp">&amp;</span> violentmonkey on android.</li>
-        <li>hit the install button up top in that same browser, <span class="amp">&amp;</span> say yes when your manager asks. iphone folks, allow the extension on tumblr when it prompts.</li>
-        <li>open tumblr.com/drafts <span class="amp">&amp;</span> refresh. the panel appears above your drafts. browser only — <em>the tumblr app can't run userscripts <span aria-hidden="true">᭪</span></em></li>
-      </ol>
+      <p>pick your device <em>!</em> the steps split right at the start, <span class="amp">&amp;</span> guessing is where most people give up. every route ends in a browser — <em>the tumblr app can't run userscripts <span aria-hidden="true">᭪</span></em></p>
+      <nav class="device-jump" aria-label="install steps by device">
+        <a href="#on-computer">computer</a><a href="#on-phone">iphone <span class="amp">&amp;</span> ipad</a><a href="#on-android">android</a>
+      </nav>
+
+      <div class="device" id="on-computer">
+        <p class="device-no">a / desktop</p>
+        <h3>computer</h3>
+        <ol class="steps">
+          <li>get a u̲s̲e̲r̲s̲c̲r̲i̲p̲t̲ m̲a̲n̲a̲g̲e̲r̲ first — tampermonkey on chrome, edge <span class="amp">&amp;</span> firefox. safari on a mac uses the free userscripts app instead <em>( not tampermonkey — that build is paid <span class="amp">&amp;</span> rated badly )</em>.</li>
+          <li>hit the install button up top in that same browser, <span class="amp">&amp;</span> say yes when your manager asks.</li>
+          <li>open tumblr.com/drafts <span class="amp">&amp;</span> refresh. the panel appears above your drafts.</li>
+        </ol>
+      </div>
+
+      <div class="device" id="on-phone">
+        <p class="device-no">b / phone</p>
+        <h3>iphone <span class="amp">&amp;</span> ipad</h3>
+        <ol class="steps">
+          <li>install the free u̲s̲e̲r̲s̲c̲r̲i̲p̲t̲s̲ app from the app store <span class="amp">&amp;</span> open it once — it makes its own folder for scripts. <em>( an icloud folder only pays off if you're syncing to a mac, <span class="amp">&amp;</span> long-press it → keep downloaded, because ios 18+ offloads cloud files )</em></li>
+          <li>switch the extension on: settings → apps → safari → extensions → u̲s̲e̲r̲s̲c̲r̲i̲p̲t̲s̲, allow extension, then all websites → allow. <em>the app can't see whether safari has it on, so don't sit waiting for it to say so.</em></li>
+          <li>in <strong>safari</strong> — not chrome, not the tumblr app — hit the install button up top. you get a page of raw code, <strong><span class="amp">&amp;</span> that is normal <span aria-hidden="true">!</span></strong></li>
+          <li>tap the extension icon in the address bar <em>( the puzzle piece )</em> → the popup offers you the install → take it.</li>
+          <li>open tumblr.com/drafts in safari, log in <span class="amp">&amp;</span> refresh. the panel appears above your drafts.</li>
+        </ol>
+      </div>
+
+      <div class="device" id="on-android">
+        <p class="device-no">c / phone</p>
+        <h3>android</h3>
+        <ol class="steps">
+          <li>firefox for android <span class="amp">&amp;</span> the violentmonkey add-on — or kiwi browser <span class="amp">&amp;</span> tampermonkey. <em>tampermonkey on firefox android is the pairing that misbehaves.</em></li>
+          <li>install from the button up top the same way, then open tumblr.com/drafts <span class="amp">&amp;</span> refresh.</li>
+        </ol>
+      </div>
+
       <p class="note">one thing you <strong>can't</strong> skip: <strong>E̲N̲D̲L̲E̲S̲S̲ S̲C̲R̲O̲L̲L̲I̲N̲G̲</strong> has to be on <em>( settings → dashboard )</em>. the organizer counts your drafts by walking the page, <span class="amp">&amp;</span> with endless scrolling off there's only one page to walk.</p>
-      <p class="note">no panel <em>?</em> check the script is actually enabled in your manager, then refresh the drafts page <em>!</em></p>
+      <p class="note">no panel <em>?</em> check the script is actually enabled in your manager <span class="amp">&amp;</span> allowed on tumblr, then refresh the drafts page <em>!</em></p>
     </section>
 
     <p class="flourish" aria-hidden="true">᭪ ⋆ ˚｡⋆ ᭪</p>
@@ -108,6 +139,7 @@
       <blockquote class="faq-block">
         <dl class="faq">
           <dt>will it work in the tumblr app <em>?</em></dt><dd>nope. open tumblr in a browser that runs your userscript manager.</dd>
+          <dt>is it usable on a phone <em>?</em></dt><dd>yes, <span class="amp">&amp;</span> it fits — the panel wraps down to a phone screen without cutting anything off. it stacks up tall, though, so you scroll a bit more, <span class="amp">&amp;</span> the small buttons want a careful thumb. an ipad or a laptop is the nicer place to file. <em>panel missing on a phone usually means the extension is off for tumblr, not that the script broke.</em></dd>
           <dt>does deleting a folder delete my drafts <em>?</em></dt><dd>no. it removes the folder, <span class="amp">&amp;</span> that's all ⋆ your drafts stay where they were in tumblr.</dd>
           <dt>do my folders follow me to a new browser <em>?</em></dt><dd>they live in that browser's storage. v2 has export <span class="amp">&amp;</span> import, so you can carry them over by hand.</dd>
           <dt>do i need to redo anything to get v2 <em>?</em></dt><dd>no. the same gist link doubles as the update source, so v2 arrived as a normal update. managers aren't instant about checking, so <em>look at the installed version before you troubleshoot ⋆</em></dd>

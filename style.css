@@ -96,10 +96,50 @@ u { text-decoration-color: var(--link); text-underline-offset: 0.22em; }
 .contents a { white-space: nowrap; }
 section { padding: 2.2rem 0 0.35rem; border-top: 1px solid var(--border); }
 section:first-of-type { border-top: 0; }
-section > p, section > ul, section > ol, section > dl { max-width: 64ch; }
+section > p, section > ul, section > ol, section > dl, section > div.device { max-width: 64ch; }
 .steps { margin: 0.8rem 0 1.3rem; padding-left: 1.45rem; }
 .steps li { padding-left: 0.4rem; margin: 0 0 0.95rem; }
 .steps li::marker { color: var(--link); font-weight: bold; }
+.device-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.55rem;
+  margin: 1.1rem 0 1.7rem;
+  padding: 0;
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.78rem;
+}
+.device-jump a {
+  padding: 0.32rem 0.7rem;
+  border: 1px solid #3a4731;
+  color: var(--link);
+  text-decoration: none;
+}
+.device-jump a:hover { background: #171c14; border-color: var(--link); color: #e0e9dc; }
+.device {
+  margin: 0 0 1.6rem;
+  padding: 1rem 1.1rem 0.15rem;
+  background: #0c0f0b;
+  border: 1px solid #222b1e;
+  scroll-margin-top: 1rem;
+}
+.device-no {
+  margin: 0 0 0.3rem;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+}
+.device h3 {
+  margin: 0 0 0.2rem;
+  font-family: 'Jacquarda Bastarda 9', Georgia, serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: #dbe6d4;
+}
+.device .steps { margin: 0.7rem 0 1rem; }
+.device .steps li:last-child { margin-bottom: 0.6rem; }
 .note {
   padding: 0.8rem 1rem;
   border-left: 3px solid var(--accent);
@@ -129,6 +169,9 @@ code { color: #e0e9dc; font-size: 0.92em; overflow-wrap: anywhere; }
   body { padding: 0.6rem; }
   .guide { padding: 1.25rem 1rem; }
   .contents { gap: 0.5rem 0.9rem; }
+  .device { padding: 0.85rem 0.8rem 0.1rem; }
+  .device h3 { font-size: 1.3rem; }
+  .device-jump { gap: 0.35rem 0.4rem; }
   .faq dd { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

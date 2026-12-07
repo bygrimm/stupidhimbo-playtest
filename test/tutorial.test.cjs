@@ -71,6 +71,26 @@ test('features, fixes & requirements are honest', () => {
   assert.doesNotMatch(page, /pinning|pin drafts/i, 'no pinning claims: neither build has pin code');
 });
 
+test('install splits by device, and each block owns its own steps', () => {
+  const page = html();
+  const copy = text();
+  // a no-js jump nav, one anchor per block, every target present
+  for (const id of ['on-computer', 'on-phone', 'on-android']) {
+    assert.match(page, new RegExp(`<a href="#${id}">`), `jump link to #${id} missing`);
+    assert.match(page, new RegExp(`<div class="device" id="${id}">`), `device block #${id} missing`);
+  }
+  // numbered steps per block: desktop 3, iphone/ipad 5, android 2
+  const perBlock = [...page.matchAll(/<div class="device"[^>]*>([\s\S]*?)<\/div>/g)].map(
+    (m) => (m[1].match(/<li>/g) || []).length
+  );
+  assert.deepEqual(perBlock, [3, 5, 2], 'each device path keeps its own step count');
+  // the ios path has to name the step people actually fail on
+  assert.match(copy, /puzzle piece/i, 'the ios block must say where the install prompt lives');
+  assert.match(copy, /that is normal/i, 'the raw code page must be called normal, not implied');
+  assert.match(copy, /all websites/i, 'the ios extension needs All Websites');
+  assert.match(copy, /open it once/i, 'the ios app needs its scripts folder');
+});
+
 test('the v2-only features are all described', () => {
   const copy = text();
   // search landed in test.54 and shipped as a headline v2 feature
