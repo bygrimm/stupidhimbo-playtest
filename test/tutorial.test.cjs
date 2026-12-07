@@ -91,6 +91,20 @@ test('install splits by device, and each block owns its own steps', () => {
   assert.match(copy, /open it once/i, 'the ios app needs its scripts folder');
 });
 
+test('punctuation is uniform: decorated marks, two spaces after, no stray sparkles', () => {
+  const body = html().split(/<body[^>]*>/)[1];
+  const marks = body.match(/[!?]/g) || [];
+  const wrapped = body.match(/<strong><em>[!?]<\/em><\/strong>/g) || [];
+  assert.equal(wrapped.length, marks.length, 'every ! and ? must be <strong><em>…</em></strong>, never bare');
+  assert.ok(marks.length > 15, `expected the decorated marks, found ${marks.length}`);
+  assert.doesNotMatch(body, /\. [A-Za-z]/, 'a sentence ends on one space; it needs &nbsp; plus one');
+  assert.match(body, /&nbsp;/, 'the two-space rhythm must be in the source');
+  const prose = body
+    .replace(/<p class="flourish"[\s\S]*?<\/p>/g, ' ')
+    .replace(/<h2[\s\S]*?<\/h2>/g, ' ');
+  assert.doesNotMatch(prose, /⋆/, 'a sparkle is standing in for punctuation in prose');
+});
+
 test('the v2-only features are all described', () => {
   const copy = text();
   // search landed in test.54 and shipped as a headline v2 feature
