@@ -164,7 +164,8 @@ test('readable status-page palette and responsive reading layout', () => {
   assert.match(css, /@media\s*\(max-width:\s*600px\)/);
   assert.match(css, /:focus-visible/);
   assert.match(css, /prefers-reduced-motion/);
-  assert.match(css, /\.figure-narrow/, 'the palette shot must not be stretched to full width');
+  assert.match(css, /\.figure-row\s*\{[^}]*grid-template-columns:\s*repeat\(3/, 'the picker shots must sit in a three-up row, not stretch full width');
+  assert.match(css, /\.figure-row\s*\{[^}]*gap:/);
   assert.doesNotMatch(css, /text-transform:\s*uppercase/);
 });
 
