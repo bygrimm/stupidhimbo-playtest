@@ -107,7 +107,10 @@ section > p, section > ul, section > ol, section > dl { max-width: 64ch; }
 }
 figure { margin: 1.25rem 0 1.6rem; }
 figure img { display: block; width: auto; max-width: 100%; height: auto; border: 1px solid #3a4731; }
-.figure-narrow { max-width: 250px; margin-top: 1.6rem; }
+.figure-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; margin: 0.6rem 0 1.6rem; }
+.figure-row figure { margin: 0; }
+.figure-row img { width: 100%; height: auto; }
+@media (max-width: 560px) { .figure-row { grid-template-columns: 1fr; max-width: 260px; } }
 .hype { margin: 0.2rem 0 0.9rem; color: var(--link); font-size: 1.35rem; letter-spacing: 0.1em; }
 .stamp { margin: 0.3rem 0 1rem; color: var(--accent); letter-spacing: 0.32em; font-size: 0.9rem; }
 .flourish { margin: 1.7rem 0 0.1rem; text-align: center; color: #3f4a37; letter-spacing: 0.45em; font-size: 0.8rem; }
